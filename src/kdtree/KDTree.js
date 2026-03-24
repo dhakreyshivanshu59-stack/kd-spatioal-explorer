@@ -273,7 +273,11 @@ class KDTree {
         return this._contains(this.root, point, 0);
     }
 
+    }
+
     _contains(node, point, depth) {
+        // Private method for checking point existence
+        if (!node) return false;
         if (!node) return false;
         if (node.point.coordinates[0] === point[0] && node.point.coordinates[1] === point[1]) return true;
         const axis = depth % 2;
