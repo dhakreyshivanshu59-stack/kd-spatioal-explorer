@@ -15,7 +15,16 @@ This project is a high-speed engine for finding locations on a map. It's built f
 - 🚀 **Blazing Fast**: Uses an **in-memory KD-Tree** index, making it significantly faster than standard database queries.
 - 🔄 **Self-Balancing**: Includes tools to rebuild and re-balance the spatial index automatically from MongoDB.
 
-**[📖 Read the Full Architecture Guide](./ARCHITECTURE.md)**
+**[📖 Read the Detailed Backend Overview](./BACKEND_OVERVIEW.md)**
+
+---
+
+## 🎯 Backend Role
+The backend acts as the "Brain" of the application. Its primary responsibilities are:
+1.  **Data Management**: Storing and retrieving geographical coordinates from MongoDB.
+2.  **Indexing**: Building an in-memory **KD-Tree** for lightning-fast spatial queries.
+3.  **API Services**: Serving spatial data (nearest neighbors, range searches) to the frontend via REST endpoints.
+4.  **Performance Optimization**: Managing tree balancing and high-concurrency search logic.
 
 ---
 
@@ -113,6 +122,25 @@ On startup, the system will:
 
 ---
 
+## 🔄 Sequence of Operation
+
+1.  **Startup Phase**:
+    - `server.js` starts and connects to MongoDB.
+    - `kdTreeService` builds the tree by fetching all points.
+    - `KDTree.js` organizes points into a balanced 2D tree in memory.
+2.  **Request Phase**:
+    - User searches on the frontend.
+    - `spatialRoutes.js` receives the request and passes it to the controller.
+3.  **Processing Phase**:
+    - `kdTreeService.js` executes the search logic in `KDTree.js`.
+    - The algorithm traverses the tree to find optimal results in milliseconds.
+4.  **Response Phase**:
+    - Results are returned to the user as JSON.
+
+---
+
+---
+
 ## 📡 API Usage
 
 ### 1. Rectangle (Range) Query
@@ -141,20 +169,24 @@ Trigger a manual rebuild and rebalance.
 
 ---
 
-## 📁 Project Structure
+### 🏗️ Core Source (`src/`)
+| File | Role |
+| :--- | :--- |
+| `server.js` | **Entry Point**: Initializes DB and starts the server. |
+| `app.js` | **App Config**: Sets up middleware and routes. |
+| `controllers/` | **Request Handlers**: Processes incoming API requests. |
+| `services/` | **Logic Bridge**: Connects controllers to the tree algorithm. |
+| `kdtree/` | **Algorithm Core**: Implementation of the KD-Tree logic. |
+| `models/` | **Data Schema**: Defines MongoDB point structure. |
+| `routes/` | **API Routing**: Maps endpoints to handlers. |
+| `utils/` | **Utilities**: Geohash and coordinate helpers. |
 
-```text
-project-root/
-├── src/
-│   ├── kdtree/          # Core KD-tree logic
-│   ├── models/          # Mongoose Location schema
-│   ├── services/        # KD-tree singleton service
-│   ├── controllers/     # API request handlers
-│   └── utils/           # Geohash utilities
-├── scripts/             # Shell maintenance scripts
-├── data/                # Version-controlled index metadata
-└── ...
-```
+### 🛠️ Scripts & Maintenance (`scripts/`)
+| File | Role |
+| :--- | :--- |
+| `seed.js` | **Seeding**: Populates DB with sample data. |
+| `balance-tree.sh` | **Maintenance**: Triggers an manual tree rebuild. |
+| `update-index.sh` | **Syncing**: Updates the index version metadata. |
 
 ---
 
