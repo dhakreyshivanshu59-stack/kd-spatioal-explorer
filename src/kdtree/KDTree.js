@@ -145,6 +145,7 @@ class KDTree {
         return R * c;
     }
 
+    // Get all points in the tree
     getAllPoints(node = this.root, results = []) {
         if (!node) return results;
         results.push(node.point);
