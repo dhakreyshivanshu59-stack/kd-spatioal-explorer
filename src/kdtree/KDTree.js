@@ -8,6 +8,7 @@ class Node {
 }
 
 class KDTree {
+    // KDTree class for efficient spatial queries on geographic data
     constructor(points) {
         this.root = this.build(points, 0);
     }
