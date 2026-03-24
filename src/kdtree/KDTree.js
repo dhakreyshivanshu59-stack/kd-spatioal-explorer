@@ -186,6 +186,7 @@ class KDTree {
         return 1 + this.count(node.left) + this.count(node.right);
     }
 
+    // Calculate the height of the tree
     height(node = this.root) {
         if (!node) return 0;
         return 1 + Math.max(this.height(node.left), this.height(node.right));
