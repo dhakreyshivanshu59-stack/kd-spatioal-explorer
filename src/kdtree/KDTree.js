@@ -180,6 +180,7 @@ class KDTree {
         }
     }
 
+    // Count the number of points in the tree
     count(node = this.root) {
         if (!node) return 0;
         return 1 + this.count(node.left) + this.count(node.right);
