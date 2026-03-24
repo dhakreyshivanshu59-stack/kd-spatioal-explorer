@@ -154,6 +154,7 @@ class KDTree {
         return results;
     }
 
+    // Insert a new point into the tree
     insert(point) {
         if (!this.root) {
             this.root = new Node(point, 0);
