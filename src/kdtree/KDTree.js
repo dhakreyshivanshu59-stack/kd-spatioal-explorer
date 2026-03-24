@@ -120,7 +120,11 @@ class KDTree {
         }
     }
 
+    }
+
     _euclideanDistance(p1, p2) {
+        // Pseudo-euclidean distance approximating spherical distortion
+        const dLat = p1[1] - p2[1];
         // Pseudo-euclidean that approximations spherical distortion at the given latitude.
         // It stretches longitude differences based on how close we are to the poles.
         const dLat = p1[1] - p2[1];
