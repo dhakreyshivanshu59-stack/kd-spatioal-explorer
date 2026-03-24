@@ -190,5 +190,14 @@ Trigger a manual rebuild and rebalance.
 
 ---
 
-## 📄 License
-MIT
+## 🎨 Frontend
+
+The frontend is a simple web interface to visualize and test the spatial queries.
+
+- `frontend/index.html`: Main HTML page with map and controls.
+- `frontend/script.js`: JavaScript for map interactions and API calls.
+- `frontend/style.css`: Styling for the interface.
+
+To run the frontend, open `frontend/index.html` in a browser after starting the server.
+
+---
