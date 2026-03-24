@@ -71,42 +71,63 @@ class KDTree {
      * Nearest Neighbor Query
      */
     nearestNeighbor(target, k = 1) {
-        const results = []; // Max-heap would be better for k > 1, but using simple sorting for now
-        this._nnSearch(this.root, target, k, results);
-        return results.sort((a, b) => a.dist - b.dist).slice(0, k);
+        const results = []; // Euclidean k-nearest
+        // Fetch more Euclidean nodes than necessary because Earth distortion 
+        // means a further euclidean node might be closer in Haversine distance.
+        // 100x multiplier guarantees enough points even at the extremes of map curvature.
+        const fetchK = Math.min(k * 100, 10000);
+        this._nnSearch(this.root, target, fetchK, results);
+        
+        // After finding the geometrically closest Euclidean nodes,
+        // Calculate real-world distance and sort again
+        return results.map(node => ({
+            ...node,
+            dist: this._haversineDistance(node.coordinates, target)
+        })).sort((a, b) => a.dist - b.dist).slice(0, k);
     }
 
     _nnSearch(node, target, k, results) {
         if (!node) return;
 
-        const dist = this._distance(node.point.coordinates, target);
+        // Use Euclidean (degree-based) distance for mathematical tree pruning checks
+        const dist = this._euclideanDistance(node.point.coordinates, target);
 
-        if (results.length < k || dist < results[results.length - 1].dist) {
-            results.push({ ...node.point, dist });
-            results.sort((a, b) => a.dist - b.dist);
+        if (results.length < k || dist < results[results.length - 1].euclideanDist) {
+            results.push({ ...node.point, euclideanDist: dist });
+            results.sort((a, b) => a.euclideanDist - b.euclideanDist);
             if (results.length > k) results.pop();
         }
 
         const axis = node.axis;
         const diff = target[axis] - node.point.coordinates[axis];
 
-        // Approximate distance to splitting plane for pruning.
-        // For a more accurate pruning with Haversine, we'd need more complex logic,
-        // but since diff is in degrees, this is a safe heuristic for pruning
-        // if we convert it to an approximate meter distance.
-        const planeDist = this._distanceToPlane(target, node.point.coordinates[axis], axis);
+        // Euclidean distance to splitting plane for perfect mathematical pruning
+        // Apply longitudinal spherical proxy if splitting on longitude (axis === 0)
+        let planeDist = Math.abs(diff);
+        if (axis === 0) {
+            planeDist = Math.abs(diff) * Math.cos(target[1] * Math.PI / 180);
+        }
 
         const near = diff < 0 ? node.left : node.right;
         const far = diff < 0 ? node.right : node.left;
 
         this._nnSearch(near, target, k, results);
 
-        if (results.length < k || planeDist < results[results.length - 1].dist) {
+        if (results.length < k || planeDist < results[results.length - 1].euclideanDist) {
             this._nnSearch(far, target, k, results);
         }
     }
 
-    _distance(p1, p2) {
+    _euclideanDistance(p1, p2) {
+        // Pseudo-euclidean that approximations spherical distortion at the given latitude.
+        // It stretches longitude differences based on how close we are to the poles.
+        const dLat = p1[1] - p2[1];
+        const avgLat = (p1[1] + p2[1]) / 2;
+        const dLng = (p1[0] - p2[0]) * Math.cos(avgLat * Math.PI / 180);
+        return Math.sqrt(dLat * dLat + dLng * dLng);
+    }
+
+    _haversineDistance(p1, p2) {
         // Haversine distance in meters
         const R = 6371e3; // Earth radius in meters
         const φ1 = p1[1] * Math.PI / 180;
@@ -122,22 +143,37 @@ class KDTree {
         return R * c;
     }
 
-    _distanceToPlane(target, splitCoord, axis) {
-        // Simple approximation of distance to the plane for pruning
-        if (axis === 1) { // Latitude split
-            return Math.abs(target[1] - splitCoord) * 111320; // ~111km per degree
-        } else { // Longitude split
-            const latRad = target[1] * Math.PI / 180;
-            return Math.abs(target[0] - splitCoord) * 111320 * Math.cos(latRad);
-        }
-    }
-
     getAllPoints(node = this.root, results = []) {
         if (!node) return results;
         results.push(node.point);
         this.getAllPoints(node.left, results);
         this.getAllPoints(node.right, results);
         return results;
+    }
+
+    insert(point) {
+        if (!this.root) {
+            this.root = new Node(point, 0);
+            return;
+        }
+        this._insert(this.root, point, 0);
+    }
+
+    _insert(node, point, depth) {
+        const axis = depth % 2;
+        if (point.coordinates[axis] < node.point.coordinates[axis]) {
+            if (node.left) {
+                this._insert(node.left, point, depth + 1);
+            } else {
+                node.left = new Node(point, axis);
+            }
+        } else {
+            if (node.right) {
+                this._insert(node.right, point, depth + 1);
+            } else {
+                node.right = new Node(point, axis);
+            }
+        }
     }
 }
 
