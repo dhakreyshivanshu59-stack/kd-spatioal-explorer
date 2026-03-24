@@ -88,11 +88,8 @@ class KDTree {
         })).sort((a, b) => a.dist - b.dist).slice(0, k);
     }
 
-    }
-
     _nnSearch(node, target, k, results) {
         // Private method for nearest neighbor search traversal
-        if (!node) return;
         if (!node) return;
 
         // Use Euclidean (degree-based) distance for mathematical tree pruning checks
@@ -124,13 +121,8 @@ class KDTree {
         }
     }
 
-    }
-
     _euclideanDistance(p1, p2) {
-        // Pseudo-euclidean distance approximating spherical distortion
-        const dLat = p1[1] - p2[1];
-        // Pseudo-euclidean that approximations spherical distortion at the given latitude.
-        // It stretches longitude differences based on how close we are to the poles.
+        // Pseudo-euclidean distance approximating spherical distortion at a given latitude
         const dLat = p1[1] - p2[1];
         const avgLat = (p1[1] + p2[1]) / 2;
         const dLng = (p1[0] - p2[0]) * Math.cos(avgLat * Math.PI / 180);
@@ -139,8 +131,6 @@ class KDTree {
 
     _haversineDistance(p1, p2) {
         // Haversine distance in meters for accurate real-world distance
-        const R = 6371e3; // Earth radius in meters
-        // Haversine distance in meters
         const R = 6371e3; // Earth radius in meters
         const φ1 = p1[1] * Math.PI / 180;
         const φ2 = p2[1] * Math.PI / 180;
@@ -173,11 +163,8 @@ class KDTree {
         this._insert(this.root, point, 0);
     }
 
-    }
-
     _insert(node, point, depth) {
         // Private method for inserting a point into the tree
-        const axis = depth % 2;
         const axis = depth % 2;
         if (point.coordinates[axis] < node.point.coordinates[axis]) {
             if (node.left) {
@@ -273,11 +260,8 @@ class KDTree {
         return this._contains(this.root, point, 0);
     }
 
-    }
-
     _contains(node, point, depth) {
         // Private method for checking point existence
-        if (!node) return false;
         if (!node) return false;
         if (node.point.coordinates[0] === point[0] && node.point.coordinates[1] === point[1]) return true;
         const axis = depth % 2;
