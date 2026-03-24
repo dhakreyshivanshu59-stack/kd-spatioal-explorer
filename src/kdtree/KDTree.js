@@ -253,6 +253,22 @@ class KDTree {
         }
         return [minLng, minLat, maxLng, maxLat];
     }
+
+    // Check if a point exists in the tree
+    contains(point) {
+        return this._contains(this.root, point, 0);
+    }
+
+    _contains(node, point, depth) {
+        if (!node) return false;
+        if (node.point.coordinates[0] === point[0] && node.point.coordinates[1] === point[1]) return true;
+        const axis = depth % 2;
+        if (point[axis] < node.point.coordinates[axis]) {
+            return this._contains(node.left, point, depth + 1);
+        } else {
+            return this._contains(node.right, point, depth + 1);
+        }
+    }
 }
 
 module.exports = KDTree;
