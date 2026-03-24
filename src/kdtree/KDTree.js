@@ -71,6 +71,7 @@ class KDTree {
     /**
      * Nearest Neighbor Query
      */
+    // Find k nearest neighbors using KDTree pruning
     nearestNeighbor(target, k = 1) {
         const results = []; // Euclidean k-nearest
         // Fetch more Euclidean nodes than necessary because Earth distortion 
