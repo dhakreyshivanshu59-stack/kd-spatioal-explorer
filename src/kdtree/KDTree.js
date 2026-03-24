@@ -202,6 +202,11 @@ class KDTree {
     clear() {
         this.root = null;
     }
+
+    // Check if the tree is empty
+    isEmpty() {
+        return this.root === null;
+    }
 }
 
 module.exports = KDTree;
