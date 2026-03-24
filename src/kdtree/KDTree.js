@@ -191,6 +191,12 @@ class KDTree {
         if (!node) return 0;
         return 1 + Math.max(this.height(node.left), this.height(node.right));
     }
+
+    // Rebuild the tree to ensure balance
+    rebuild() {
+        const points = this.getAllPoints();
+        this.root = this.build(points, 0);
+    }
 }
 
 module.exports = KDTree;
