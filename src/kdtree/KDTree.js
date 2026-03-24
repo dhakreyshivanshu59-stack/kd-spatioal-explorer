@@ -295,6 +295,14 @@ class KDTree {
         const [minLng, minLat, maxLng, maxLat] = bounds;
         return [(minLng + maxLng) / 2, (minLat + maxLat) / 2];
     }
+
+    // Get the area of the bounding box
+    getArea() {
+        const bounds = this.getBounds();
+        if (!bounds) return 0;
+        const [minLng, minLat, maxLng, maxLat] = bounds;
+        return (maxLng - minLng) * (maxLat - minLat);
+    }
 }
 
 module.exports = KDTree;
