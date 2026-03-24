@@ -180,6 +180,11 @@ class KDTree {
         if (!node) return 0;
         return 1 + this.count(node.left) + this.count(node.right);
     }
+
+    height(node = this.root) {
+        if (!node) return 0;
+        return 1 + Math.max(this.height(node.left), this.height(node.right));
+    }
 }
 
 module.exports = KDTree;
