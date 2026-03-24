@@ -88,7 +88,11 @@ class KDTree {
         })).sort((a, b) => a.dist - b.dist).slice(0, k);
     }
 
+    }
+
     _nnSearch(node, target, k, results) {
+        // Private method for nearest neighbor search traversal
+        if (!node) return;
         if (!node) return;
 
         // Use Euclidean (degree-based) distance for mathematical tree pruning checks
