@@ -1,5 +1,6 @@
 const Location = require('../models/Location');
 const KDTree = require('../kdtree/KDTree');
+const mockLocations = require('./mockLocations');
 
 class KDTreeService {
     constructor() {
@@ -11,8 +12,18 @@ class KDTreeService {
      * This ensures the tree is balanced and up-to-date.
      */
     async rebuild() {
-        console.log('Rebuilding KD-Tree from MongoDB...');
-        const locations = await Location.find({});
+        console.log('Rebuilding KD-Tree...');
+        let locations = [];
+        try {
+            locations = await Location.find({});
+            if (locations.length === 0) {
+                console.log('No locations found in database, using mock data.');
+                locations = mockLocations;
+            }
+        } catch (error) {
+            console.warn('Could not fetch from MongoDB, using mock data as fallback.', error.message);
+            locations = mockLocations;
+        }
         const points = locations.map(loc => ({
             id: loc._id,
             name: loc.name,

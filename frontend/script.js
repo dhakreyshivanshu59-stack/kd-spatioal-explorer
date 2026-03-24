@@ -138,7 +138,8 @@ document.getElementById('run-range').addEventListener('click', async () => {
         clearMarkers();
         data.results.forEach(loc => addMarker(loc, true));
 
-        rangeRectangle = L.rectangle([[minLat, minLng], [maxLat, maxLng]], {
+        if (rangeRectangle) map.removeLayer(rangeRectangle);
+        rangeRectangle = L.rectangle([[parseFloat(minLat), parseFloat(minLng)], [parseFloat(maxLat), parseFloat(maxLng)]], {
             color: "#10b981",
             weight: 1,
             fillOpacity: 0.1
