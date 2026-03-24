@@ -287,6 +287,14 @@ class KDTree {
             return this._contains(node.right, point, depth + 1);
         }
     }
+
+    // Get the center point of the bounding box
+    getCenter() {
+        const bounds = this.getBounds();
+        if (!bounds) return null;
+        const [minLng, minLat, maxLng, maxLat] = bounds;
+        return [(minLng + maxLng) / 2, (minLat + maxLat) / 2];
+    }
 }
 
 module.exports = KDTree;
