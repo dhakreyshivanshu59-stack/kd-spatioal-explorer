@@ -207,6 +207,36 @@ class KDTree {
     isEmpty() {
         return this.root === null;
     }
+
+    // Count points in range without returning them
+    rangeCount(bounds, node = this.root) {
+        if (!node) return 0;
+
+        const [lng, lat] = node.point.coordinates;
+        const minLng = Math.min(bounds[0], bounds[2]);
+        const minLat = Math.min(bounds[1], bounds[3]);
+        const maxLng = Math.max(bounds[0], bounds[2]);
+        const maxLat = Math.max(bounds[1], bounds[3]);
+
+        let count = 0;
+        if (lng >= minLng && lng <= maxLng && lat >= minLat && lat <= maxLat) {
+            count = 1;
+        }
+
+        const axis = node.axis;
+        const coord = node.point.coordinates[axis];
+        const minBound = bounds[axis];
+        const maxBound = bounds[axis + 2];
+
+        if (minBound <= coord) {
+            count += this.rangeCount(bounds, node.left);
+        }
+        if (maxBound >= coord) {
+            count += this.rangeCount(bounds, node.right);
+        }
+
+        return count;
+    }
 }
 
 module.exports = KDTree;
