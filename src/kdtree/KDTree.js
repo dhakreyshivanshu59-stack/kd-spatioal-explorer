@@ -237,6 +237,22 @@ class KDTree {
 
         return count;
     }
+
+    // Get the bounding box of all points
+    getBounds() {
+        const points = this.getAllPoints();
+        if (points.length === 0) return null;
+
+        let minLng = Infinity, maxLng = -Infinity, minLat = Infinity, maxLat = -Infinity;
+        for (const point of points) {
+            const [lng, lat] = point.coordinates;
+            if (lng < minLng) minLng = lng;
+            if (lng > maxLng) maxLng = lng;
+            if (lat < minLat) minLat = lat;
+            if (lat > maxLat) maxLat = lat;
+        }
+        return [minLng, minLat, maxLng, maxLat];
+    }
 }
 
 module.exports = KDTree;
