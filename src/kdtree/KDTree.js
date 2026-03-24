@@ -134,6 +134,8 @@ class KDTree {
     }
 
     _haversineDistance(p1, p2) {
+        // Haversine distance in meters for accurate real-world distance
+        const R = 6371e3; // Earth radius in meters
         // Haversine distance in meters
         const R = 6371e3; // Earth radius in meters
         const φ1 = p1[1] * Math.PI / 180;
