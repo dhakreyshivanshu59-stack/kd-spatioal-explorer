@@ -201,3 +201,15 @@ The frontend is a simple web interface to visualize and test the spatial queries
 To run the frontend, open `frontend/index.html` in a browser after starting the server.
 
 ---
+
+## 🧪 Testing
+
+Run the test suite to verify the functionality:
+
+```bash
+npm test
+```
+
+Tests include unit tests for the KDTree class and integration tests for the API.
+
+---
