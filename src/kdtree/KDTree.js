@@ -197,6 +197,11 @@ class KDTree {
         const points = this.getAllPoints();
         this.root = this.build(points, 0);
     }
+
+    // Clear all points from the tree
+    clear() {
+        this.root = null;
+    }
 }
 
 module.exports = KDTree;
