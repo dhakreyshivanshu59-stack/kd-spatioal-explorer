@@ -1,3 +1,4 @@
+// App configuration for Express server
 const express = require('express');
 const morgan = require('morgan');
 const spatialRoutes = require('./routes/spatialRoutes');
