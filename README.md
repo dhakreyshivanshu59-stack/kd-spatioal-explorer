@@ -213,3 +213,15 @@ npm test
 Tests include unit tests for the KDTree class and integration tests for the API.
 
 ---
+
+## 🚀 Deployment
+
+1. Set up MongoDB database.
+2. Configure environment variables in .env.
+3. Run npm install
+4. Run npm run seed to populate data.
+5. Run npm start to start the server.
+
+For production, consider using PM2 or Docker.
+
+---
