@@ -225,3 +225,15 @@ Tests include unit tests for the KDTree class and integration tests for the API.
 For production, consider using PM2 or Docker.
 
 ---
+
+## 🤝 Contributing
+
+Contributions are welcome! Please:
+
+1. Fork the repository
+2. Create a feature branch
+3. Add tests for new features
+4. Ensure all tests pass
+5. Submit a pull request
+
+---
