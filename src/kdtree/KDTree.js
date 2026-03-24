@@ -173,7 +173,11 @@ class KDTree {
         this._insert(this.root, point, 0);
     }
 
+    }
+
     _insert(node, point, depth) {
+        // Private method for inserting a point into the tree
+        const axis = depth % 2;
         const axis = depth % 2;
         if (point.coordinates[axis] < node.point.coordinates[axis]) {
             if (node.left) {
