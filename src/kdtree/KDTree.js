@@ -175,6 +175,11 @@ class KDTree {
             }
         }
     }
+
+    count(node = this.root) {
+        if (!node) return 0;
+        return 1 + this.count(node.left) + this.count(node.right);
+    }
 }
 
 module.exports = KDTree;
