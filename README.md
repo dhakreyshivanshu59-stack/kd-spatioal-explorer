@@ -192,13 +192,29 @@ Trigger a manual rebuild and rebalance.
 
 ## 🎨 Frontend
 
-The frontend is a simple web interface to visualize and test the spatial queries.
+The frontend is a modern web interface to visualize and test spatial queries, powered by Leaflet and Vite.
 
-- `frontend/index.html`: Main HTML page with map and controls.
-- `frontend/script.js`: JavaScript for map interactions and API calls.
-- `frontend/style.css`: Styling for the interface.
+- `frontend/index.html`: Main HTML page.
+- `frontend/script.js`: Map interactions and API integration.
+- `frontend/style.css`: Styling.
 
-To run the frontend, open `frontend/index.html` in a browser after starting the server.
+### Running the Frontend
+
+#### Option 1: Modern Dev Server (Recommended)
+This provides hot-reloading and automatic API proxying.
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+#### Option 2: via Backend (Production Style)
+Start the backend, and the frontend will be served automatically.
+```bash
+cd backend
+npm run dev
+# Then open http://localhost:3000 in your browser
+```
 
 ---
 
