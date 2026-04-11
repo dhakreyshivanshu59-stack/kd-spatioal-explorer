@@ -1,5 +1,10 @@
 // Server entry point for the KD-Tree Spatial Explorer
 require('dotenv').config();
+require('./models/spatialPoint');
+require('./models/Location');
+require('./models/KDNode');
+require('./models/Query');
+require('./models/QueryResult');
 const mongoose = require('mongoose');
 const app = require('./app');
 const kdTreeService = require('./services/kdTreeService');

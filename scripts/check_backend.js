@@ -8,15 +8,15 @@ console.log('========================================\n');
 
 try {
     console.log('1️⃣ Loading KDTree Module...');
-    const KDTree = require('./src/kdtree/KDTree');
+    const KDTree = require('../backend/src/kdtree/KDTree');
     console.log('✅ KDTree Module Loaded Successfully\n');
     
     console.log('2️⃣ Loading Express App...');
-    const app = require('./src/app');
+    const app = require('../backend/src/app');
     console.log('✅ Express App Loaded Successfully\n');
     
     console.log('3️⃣ Loading Server Configuration...');
-    const serverFile = require('fs').readFileSync('./src/server.js', 'utf8');
+    const serverFile = require('fs').readFileSync('../backend/src/server.js', 'utf8');
     if (serverFile.includes('mongoose.connect')) {
         console.log('✅ Server has MongoDB connection logic\n');
     }
@@ -45,14 +45,14 @@ try {
     console.log(`✅ Nearest neighbor search returned ${nearest.length} results\n`);
     
     console.log('7️⃣ Checking API Routes...');
-    const routesFile = require('fs').readFileSync('./src/routes/spatialRoutes.js', 'utf8');
+    const routesFile = require('fs').readFileSync('../backend/src/routes/spatialRoutes.js', 'utf8');
     const hasRangeRoute = routesFile.includes('router.get(\'/range\'');
     const hasNearestRoute = routesFile.includes('router.get(\'/nearest\'');
     console.log(`✅ Range Route: ${hasRangeRoute ? 'YES' : 'NO'}`);
     console.log(`✅ Nearest Route: ${hasNearestRoute ? 'YES' : 'NO'}\n`);
     
     console.log('8️⃣ Checking Controllers...');
-    const controllerFile = require('fs').readFileSync('./src/controllers/spatialController.js', 'utf8');
+    const controllerFile = require('fs').readFileSync('../backend/src/controllers/spatialController.js', 'utf8');
     console.log(`✅ Controller file exists and is valid\n`);
     
     console.log('========================================');

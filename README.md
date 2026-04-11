@@ -1,25 +1,25 @@
-# 🌍 KD-Tree Spatial Query Handler
+# KD-Tree Spatial Query Handler
 
 A high-performance location-based service backend that answers rectangle range and nearest-neighbor queries using an in-memory balanced KD-tree.
 
 ---
 
-## ⚡ Quick Summary
+## Quick Summary
 
 **What is this?**
 This project is a high-speed engine for finding locations on a map. It's built for applications like ride-sharing, food delivery, or real-time gaming where you need to find the closest points in milliseconds.
 
 **Key Features:**
-- 📐 **Range Search**: Find all points inside a specific rectangle on the map.
-- 📍 **Nearest Neighbors (KNN)**: Find the `k` closest locations to any point using the **Haversine formula** for real-world accuracy.
-- 🚀 **Blazing Fast**: Uses an **in-memory KD-Tree** index, making it significantly faster than standard database queries.
-- 🔄 **Self-Balancing**: Includes tools to rebuild and re-balance the spatial index automatically from MongoDB.
+- **Range Search**: Find all points inside a specific rectangle on the map.
+- **Nearest Neighbors (KNN)**: Find the `k` closest locations to any point using the **Haversine formula** for real-world accuracy.
+- **Blazing Fast**: Uses an **in-memory KD-Tree** index, making it significantly faster than standard database queries.
+- **Self-Balancing**: Includes tools to rebuild and re-balance the spatial index automatically from MongoDB.
 
-**[📖 Read the Detailed Backend Overview](./BACKEND_OVERVIEW.md)**
+**[Read the Detailed Backend Overview](./backend/BACKEND_OVERVIEW.md)**
 
 ---
 
-## 🎯 Backend Role
+## Backend Role
 The backend acts as the "Brain" of the application. Its primary responsibilities are:
 1.  **Data Management**: Storing and retrieving geographical coordinates from MongoDB.
 2.  **Indexing**: Building an in-memory **KD-Tree** for lightning-fast spatial queries.
@@ -39,7 +39,7 @@ Built with **Node.js**, **Express**, **MongoDB**, and **Unix-style coordinate ha
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 | Layer | Technology |
 |---|---|
@@ -52,7 +52,7 @@ Built with **Node.js**, **Express**, **MongoDB**, and **Unix-style coordinate ha
 
 ---
 
-## 📋 Prerequisites
+## Prerequisites
 
 - Node.js 18+
 - MongoDB 5+ (local or Atlas)
@@ -62,7 +62,7 @@ Built with **Node.js**, **Express**, **MongoDB**, and **Unix-style coordinate ha
 
 ---
 
-## 🚀 Installation & Setup
+## Installation & Setup
 
 1. **Clone the repository**
    ```bash
@@ -93,7 +93,7 @@ Built with **Node.js**, **Express**, **MongoDB**, and **Unix-style coordinate ha
 
 ---
 
-## 🛠️ Commands Reference
+## Commands Reference
 
 | Command | Description |
 |---|---|
@@ -105,7 +105,7 @@ Built with **Node.js**, **Express**, **MongoDB**, and **Unix-style coordinate ha
 
 ---
 
-## 🏃 Running the Server
+## Running the Server
 
 To start the server and build the in-memory spatial index:
 ```bash
@@ -122,7 +122,7 @@ On startup, the system will:
 
 ---
 
-## 🔄 Sequence of Operation
+## Sequence of Operation
 
 1.  **Startup Phase**:
     - `server.js` starts and connects to MongoDB.
@@ -141,7 +141,7 @@ On startup, the system will:
 
 ---
 
-## 📡 API Usage
+## API Usage
 
 ### 1. Rectangle (Range) Query
 Find all points inside a bounding box.
@@ -157,7 +157,7 @@ Trigger a manual rebuild and rebalance.
 
 ---
 
-## 🔧 Maintenance Scripts
+## Maintenance Scripts
 
 | Command | Action |
 |---|---|
@@ -169,7 +169,7 @@ Trigger a manual rebuild and rebalance.
 
 ---
 
-### 🏗️ Core Source (`src/`)
+### Backend Source (`backend/src/`)
 | File | Role |
 | :--- | :--- |
 | `server.js` | **Entry Point**: Initializes DB and starts the server. |
@@ -181,16 +181,25 @@ Trigger a manual rebuild and rebalance.
 | `routes/` | **API Routing**: Maps endpoints to handlers. |
 | `utils/` | **Utilities**: Geohash and coordinate helpers. |
 
-### 🛠️ Scripts & Maintenance (`scripts/`)
+### Global Scripts (`scripts/`)
 | File | Role |
 | :--- | :--- |
-| `seed.js` | **Seeding**: Populates DB with sample data. |
-| `balance-tree.sh` | **Maintenance**: Triggers an manual tree rebuild. |
-| `update-index.sh` | **Syncing**: Updates the index version metadata. |
+| `check_db.js` | **Database Check**: Verifies MongoDB connectivity and document count. |
+| `check_backend.js` | **Audit**: Performs a full syntax and structural check of the backend. |
+| `verify_backend.js` | **Verification**: Runs integration tests for the tree and database. |
+| `stress_test.js` | **Benchmark**: Randomized query performance tests. |
+| `compare_metrics.js` | **Analysis**: Performance comparison vs native Mongo queries. |
+
+### Documentation (`docs/`)
+| File | Role |
+| :--- | :--- |
+| `ARCHITECTURE.md` | **Design**: KD-tree logic and system architecture. |
+| `PROJECT_DOCUMENTATION.md` | **Manual**: Full API reference and manual. |
+| `project_showcase.md` | **Showcase**: Key features and visual examples. |
 
 ---
 
-## 🎨 Frontend
+## Frontend
 
 The frontend is a modern web interface to visualize and test spatial queries, powered by Leaflet and Vite.
 
@@ -218,7 +227,7 @@ npm run dev
 
 ---
 
-## 🧪 Testing
+## Testing
 
 Run the test suite to verify the functionality:
 
@@ -230,7 +239,7 @@ Tests include unit tests for the KDTree class and integration tests for the API.
 
 ---
 
-## 🚀 Deployment
+## Deployment
 
 1. Set up MongoDB database.
 2. Configure environment variables in .env.
@@ -242,7 +251,7 @@ For production, consider using PM2 or Docker.
 
 ---
 
-## 🤝 Contributing
+## Contributing
 
 Contributions are welcome! Please:
 
@@ -254,6 +263,6 @@ Contributions are welcome! Please:
 
 ---
 
-## 📄 License
+## License
 
 MIT

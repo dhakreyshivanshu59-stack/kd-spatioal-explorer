@@ -5,8 +5,8 @@
 
 require('dotenv').config();
 const mongoose = require('mongoose');
-const KDTree = require('./src/kdtree/KDTree');
-const kdTreeService = require('./src/services/kdTreeService');
+const KDTree = require('../backend/src/kdtree/KDTree');
+const kdTreeService = require('../backend/src/services/kdTreeService');
 
 console.log('\n========================================');
 console.log('  BACKEND & DATABASE VERIFICATION');

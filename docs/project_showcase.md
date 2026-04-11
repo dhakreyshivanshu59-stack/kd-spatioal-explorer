@@ -14,7 +14,7 @@ blockquote { border-left: 4px solid #a5b4fc; background: #eef2ff; padding: 12px 
 hr { border: none; border-top: 2px solid #e2e8f0; margin: 32px 0; }
 </style>
 
-# 🌍 KD-Tree Spatial Explorer
+# KD-Tree Spatial Explorer
 
 > A high-performance, full-stack spatial query system built on a custom KD-Tree algorithm, with an interactive map-based visualizer.
 
@@ -29,55 +29,55 @@ hr { border: none; border-top: 2px solid #e2e8f0; margin: 32px 0; }
 
 ---
 
-## 📂 Project Structure
+## Project Structure
 
 ```
 project-root/
 │
-├── 📄 .env                         # Environment variables (PORT, MONGODB_URI)
-├── 📄 package.json                 # Project metadata and npm scripts
-├── 📄 check_db.js                  # Database diagnostic tool
-├── 📄 test_api.js                  # Live API endpoint tests
-├── 📄 stress_test_v2.js            # KD-Tree algorithm stress tests
-├── 📄 compare_metrics.js           # Euclidean vs Haversine distance comparison
+├── .env
+├── package.json
+├── check_db.js
+├── test_api.js
+├── stress_test_v2.js
+├── compare_metrics.js
 │
-├── 📁 src/                         # ── BACKEND SOURCE ──────────────────────
-│   ├── 📄 server.js                # App entry point — connects DB & starts server
-│   ├── 📄 app.js                   # Express app setup (middleware, routes, static)
+├── src/
+│   ├── server.js
+│   ├── app.js
 │   │
-│   ├── 📁 kdtree/
-│   │   └── 📄 KDTree.js            # ★ CORE — Custom KD-Tree implementation
+│   ├── kdtree/
+│   │   └── KDTree.js
 │   │
-│   ├── 📁 models/
-│   │   └── 📄 Location.js          # Mongoose schema (name, GeoJSON coords, geohash)
+│   ├── models/
+│   │   └── Location.js
 │   │
-│   ├── 📁 services/
-│   │   ├── 📄 kdTreeService.js     # Singleton service — wraps KD-Tree for the API
-│   │   └── 📄 mockLocations.js     # Fallback data (10 NYC landmarks)
+│   ├── services/
+│   │   ├── kdTreeService.js
+│   │   └── mockLocations.js
 │   │
-│   ├── 📁 controllers/
-│   │   └── 📄 spatialController.js # HTTP handlers for spatial queries
+│   ├── controllers/
+│   │   └── spatialController.js
 │   │
-│   ├── 📁 routes/
-│   │   └── 📄 spatialRoutes.js     # Route definitions (/nearest, /range, /all, /rebuild)
+│   ├── routes/
+│   │   └── spatialRoutes.js
 │   │
-│   └── 📁 utils/
-│       └── 📄 coordinateHash.js    # Geohash encode/decode utility
+│   └── utils/
+│       └── coordinateHash.js
 │
-├── 📁 scripts/                     # ── DATABASE SCRIPTS ────────────────────
-│   ├── 📄 seed.js                  # Seeds NYC landmarks into MongoDB
-│   ├── 📄 seed_india.js            # Seeds 25 Indian landmarks into MongoDB
-│   └── 📄 setup-hooks.js           # Installs Git pre-commit hook for index updates
+├── scripts/
+│   ├── seed.js
+│   ├── seed_india.js
+│   └── setup-hooks.js
 │
-├── 📁 frontend/                    # ── FRONTEND ────────────────────────────
-│   ├── 📄 index.html               # Main HTML — sidebar + Leaflet map shell
-│   ├── 📄 script.js                # All UI logic — fetching, map rendering, events
-│   └── 📄 style.css                # Dark glassmorphism theme with animations
+├── frontend/
+│   ├── index.html
+│   ├── script.js
+│   └── style.css
 │
-├── 📁 data/
-│   └── 📄 index-version.json       # Spatial index version metadata
+├── data/
+│   └── index-version.json
 │
-└── 📄 test_kd.test.js              # Jest unit tests for KD-Tree correctness
+└── test_kd.test.js
 ```
 
 ---
@@ -141,7 +141,7 @@ class KDTree {
 
 ---
 
-## 🚀 Server Entry Point — `src/server.js`
+## Server Entry Point — `src/server.js`
 
 ```javascript
 require('dotenv').config();
@@ -166,7 +166,7 @@ mongoose.connect(mongoUri, { serverSelectionTimeoutMS: 2000 })
 
 ---
 
-## 🌐 REST API Endpoints — `src/routes/spatialRoutes.js`
+## REST API Endpoints — `src/routes/spatialRoutes.js`
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
@@ -177,7 +177,7 @@ mongoose.connect(mongoUri, { serverSelectionTimeoutMS: 2000 })
 
 ---
 
-## 🗺️ Frontend — `frontend/script.js` (key sections)
+## Frontend — `frontend/script.js` (key sections)
 
 The frontend uses **Leaflet.js** with a dark CARTO tile layer. It communicates with the backend via `fetch()` and renders results as animated map markers.
 
@@ -229,11 +229,11 @@ describe('KDTree Spatial Queries', () => {
 });
 ```
 
-**Result: 6/6 tests pass ✅**
+**Result: 6/6 tests pass**
 
 ---
 
-## 🗃️ Database Model — `src/models/Location.js`
+## Database Model — `src/models/Location.js`
 
 ```javascript
 const locationSchema = new mongoose.Schema({
@@ -251,7 +251,7 @@ locationSchema.index({ geohash: 1 });           // Geohash lookup index
 
 ---
 
-## ▶️ How to Run
+## How to Run
 
 ```bash
 # 1 — Install dependencies

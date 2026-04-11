@@ -1,10 +1,10 @@
-# 🚀 Backend Overview: Structure, Role & Tools
+# Backend Overview: Structure, Role & Tools
 
 This document provides a detailed breakdown of the backend components, their roles, the sequence of operations, and the tools used in the **KD-Tree Spatial Explorer** project.
 
 ---
 
-## 🎯 Backend Role
+## Backend Role
 The backend acts as the "Brain" of the application. Its primary responsibilities are:
 1.  **Data Management**: Storing and retrieving geographical coordinates from MongoDB.
 2.  **Indexing**: Building an in-memory **KD-Tree** for lightning-fast spatial queries.
@@ -13,21 +13,26 @@ The backend acts as the "Brain" of the application. Its primary responsibilities
 
 ---
 
-## 📂 File Breakdown & Roles
+## File Breakdown & Roles
 
-### 🏗️ Core Source (`src/`)
+### Core Source (`src/`)
 | File/Directory | Role |
 | :--- | :--- |
 | `server.js` | **Entry Point**: Initializes database connection and starts the Express server. |
 | `app.js` | **Middleware Configuration**: Configures Express, routes, and error handling. |
 | `controllers/spatialController.js` | **Request Handler**: Processes incoming API requests and sends responses. |
 | `services/kdTreeService.js` | **Logic Manager**: Acts as a bridge between the controller and the KD-Tree algorithm. |
+| `services/mockLocations.js` | **Mock Data**: Provides fallback/sample location data for local testing. |
 | `kdtree/KDTree.js` | **Algorithm Core**: Contains the implementation of the KD-Tree building and search logic. |
-| `models/Point.js` | **Database Schema**: Defines the MongoDB structure for spatial points. |
+| `models/spatialPoint.js` | **Point Schema**: Defines the MongoDB structure for raw spatial points (X, Y, Z). |
+| `models/Location.js` | **GeoJSON Schema**: Defines the MongoDB structure for GeoJSON points with geohashing. |
+| `models/KDNode.js` | **Tree Persistence**: Schema for storing KD-Tree nodes and structure in MongoDB. |
+| `models/Query.js` | **Query Audit**: Logs spatial query metadata (filters, execution time, etc.). |
+| `models/QueryResult.js` | **Result Audit**: Stores the results of processed spatial queries for historical tracking. |
 | `routes/spatialRoutes.js` | **API Routing**: Map endpoints (e.g., `/api/spatial/nearest`) to controller functions. |
 | `utils/coordinateHash.js` | **Utility**: Helper for hashing coordinates or managing spatial IDs. |
 
-### 🛠️ Scripts & Maintenance (`scripts/`)
+### Scripts & Maintenance (`scripts/`)
 | File/Directory | Role |
 | :--- | :--- |
 | `seed.js` / `seed_india.js` | **Data Seeding**: Populates the database with sample coordinate data. |
@@ -36,7 +41,7 @@ The backend acts as the "Brain" of the application. Its primary responsibilities
 
 ---
 
-## 🔄 Sequence of Operation
+## Sequence of Operation
 
 1.  **Startup Phase**:
     - `server.js` starts.
@@ -55,9 +60,9 @@ The backend acts as the "Brain" of the application. Its primary responsibilities
 
 ---
 
-## 🔧 Tools & Technologies
+## Tools & Technologies
 
-### 📦 Key Dependencies
+### Key Dependencies
 - **Node.js**: The runtime environment.
 - **Express**: The web framework for building APIs.
 - **MongoDB & Mongoose**: NoSQL database for persistent storage and the ODM for data modeling.
@@ -65,7 +70,7 @@ The backend acts as the "Brain" of the application. Its primary responsibilities
 - **Morgan**: HTTP request logger for debugging.
 - **ngeohash**: Used for geohashing and coordinate manipulation.
 
-### 🧪 Development & Testing
+### Development & Testing
 - **Nodemon**: Automatically restarts the server during development.
 - **Jest**: The testing framework for validating the KD-Tree algorithm and API endpoints.
 - **Supertest**: Library for testing HTTP requests.

@@ -1,4 +1,4 @@
-const KDTree = require('./src/kdtree/KDTree');
+const KDTree = require('../backend/src/kdtree/KDTree');
 
 function generatePoints(n) {
     const points = [];
