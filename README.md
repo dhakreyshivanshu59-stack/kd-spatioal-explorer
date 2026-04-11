@@ -15,7 +15,6 @@ This project is a high-speed engine for finding locations on a map. It's built f
 - **Blazing Fast**: Uses an **in-memory KD-Tree** index, making it significantly faster than standard database queries.
 - **Self-Balancing**: Includes tools to rebuild and re-balance the spatial index automatically from MongoDB.
 
-**[Read the Detailed Backend Overview](./backend/BACKEND_OVERVIEW.md)**
 
 ---
 
