@@ -1,0 +1,112 @@
+================================================================================
+                    KD-TREE SPATIAL EXPLORER - PROJECT OVERVIEW
+================================================================================
+
+This document provides a clear map of all files and folders in this project. 
+It is designed to help anyone understand how the system is built and where 
+specific logic resides.
+
+--------------------------------------------------------------------------------
+1. PROJECT GOAL
+--------------------------------------------------------------------------------
+A high-performance system for location-based services (like Uber or Zomato).
+It uses a specialized "KD-Tree" algorithm in memory to find nearby locations
+(Nearest Neighbors) or locations within a specific area (Range Search) 
+significantly faster than standard databases.
+
+--------------------------------------------------------------------------------
+2. FOLDER STRUCTURE & FILE DESCRIPTIONS
+--------------------------------------------------------------------------------
+
+[ ROOT DIRECTORY ]
+Location: Project Root /
+- README.md                 : The main manual and landing page for the project.
+- .gitignore                : Tells Git which files to ignore (like passwords).
+- PROJECT_OVERVIEW.txt      : (THIS FILE) A simple guide to the project.
+
+---
+
+[ BACKEND ] - The "Brain" of the application.
+Location: /backend/
+- .env                      : Contains secret configuration (Database URL, Port).
+- package.json              : Lists the software libraries the backend needs.
+
+    [ /backend/scripts/ ] - Maintenance tools for the backend.
+    - balance-tree.sh       : Command to force the system to optimize the tree.
+    - seed.js               : Loads sample New York data into the database.
+    - seed_india.js         : Loads sample India data into the database.
+    - setup-hooks.js        : Sets up Git safety checks.
+    - update-index.sh       : Records the current state of the spatial index.
+
+    [ /backend/src/ ] - The Source Code.
+    - app.js                : Configures the backend server (settings, security).
+    - server.js             : The starting point for the backend server.
+
+        [ /backend/src/controllers/ ] - Request Handlers.
+        - spatialController.js : Receives map requests and sends back results.
+
+        [ /backend/src/kdtree/ ] - The Algorithm.
+        - KDTree.js           : The actual brain of the spatial search logic.
+
+        [ /backend/src/models/ ] - Data Templates.
+        - KDNode.js           : Defines what a "branch" in the KD-Tree looks like.
+        - Location.js         : Defines how data is stored in the Database.
+        - Query.js            : Template for a user's search request.
+        - QueryResult.js      : Template for the results sent back to user.
+        - spatialPoint.js     : Simplifies coordinate handling.
+
+        [ /backend/src/routes/ ] - API Paths.
+        - spatialRoutes.js    : Maps URL paths (e.g., /api/search) to logic.
+
+        [ /backend/src/services/ ] - Logic Bridge.
+        - kdTreeService.js    : Bridges the API requests to the KD-Tree math.
+
+        [ /backend/src/utils/ ] - Helpers.
+        - geohash.js          : Converts coordinates into short codes for speed.
+
+---
+
+[ FRONTEND ] - The "Face" of the application (What users see).
+Location: /frontend/
+- index.html                : The main webpage structure.
+- script.js                 : Controls the Interactive Map and communicates with Backend.
+- style.css                 : Makes the webpage look beautiful and professional.
+- package.json              : Lists tools used to build the webpage.
+- vite.config.js            : Configuration for the fast development server.
+
+---
+
+[ DATA ] - System State.
+Location: /data/
+- index-version.json        : Remembers which version of the map data is loaded.
+
+---
+
+[ DOCS ] - Detailed Manuals.
+Location: /docs/
+- ARCHITECTURE.md           : Explains the internal logic and design choices.
+- PROJECT_DOCUMENTATION.md    : Complete instructions on how to use the project.
+- project_showcase.md       : Screenshots and highlights of key features.
+
+---
+
+[ SCRIPTS ] - Global Quality Checks.
+Location: /scripts/
+- check_backend.js          : Automatically audits the backend for errors.
+- check_db.js               : Checks if the Database is running and healthy.
+- compare_metrics.js        : Proves that KD-Tree is faster than standard DB.
+- stress_test.js            : Tests if the system can handle thousands of users.
+- verify_backend.js         : Double-checks that all features are working.
+
+--------------------------------------------------------------------------------
+3. HOW IT WORKS (SIMPLE SUMMARY)
+--------------------------------------------------------------------------------
+1. Backend (Logic) connects to MongoDB and loads everyone's locations.
+2. It organizes these locations into a KD-Tree in the computer's memory.
+3. User (Frontend) enters a location or draws a rectangle on the map.
+4. Backend finds the results in milliseconds using the KD-Tree.
+5. Results fly back to the Frontend and appear on the Map!
+
+================================================================================
+                            END OF DOCUMENT
+================================================================================
