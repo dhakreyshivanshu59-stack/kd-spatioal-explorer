@@ -60,8 +60,6 @@ Built with **Node.js**, **Express**, **MongoDB**, and **Unix-style coordinate ha
 
 ---
 
----
-
 ## Installation & Setup
 
 1. **Clone the repository**
@@ -88,7 +86,7 @@ Built with **Node.js**, **Express**, **MongoDB**, and **Unix-style coordinate ha
    npm run seed
 
    # Install spatial index versioning hooks
-   node scripts/setup-hooks.js
+   node backend/scripts/setup-hooks.js
    ```
 
 ---
@@ -139,8 +137,6 @@ On startup, the system will:
 
 ---
 
----
-
 ## API Usage
 
 ### 1. Rectangle (Range) Query
@@ -161,11 +157,11 @@ Trigger a manual rebuild and rebalance.
 
 | Command | Action |
 |---|---|
-| `./scripts/balance-tree.sh` | Trigger a tree rebalance via API. |
-| `./scripts/update-index.sh` | Compute index hash and update `data/index-version.json`. |
+| `./backend/scripts/balance-tree.sh` | Trigger a tree rebalance via API. |
+| `./backend/scripts/update-index.sh` | Compute index hash and update `data/index-version.json`. |
 
 > [!TIP]
-> **Git Tracking**: The pre-commit hook automatically runs `./scripts/update-index.sh` to ensure every commit is linked to a specific spatial index state.
+> **Git Tracking**: The pre-commit hook automatically runs `./backend/scripts/update-index.sh` to ensure every commit is linked to a specific spatial index state.
 
 ---
 
